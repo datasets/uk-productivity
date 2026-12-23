@@ -1,0 +1,572 @@
+{
+  "name": "uk-productivity",
+  "title": "UK Labour Productivity",
+  "description": "How much the UK economy makes for each hour worked, by quarter since 1997, on the new measure the Office for National Statistics brought in in November 2026. It is up 52% since 1997. The old measure, also here, said 36%.",
+  "keywords": [
+    "uk productivity",
+    "output per hour",
+    "labour productivity",
+    "productivity puzzle",
+    "ons productivity",
+    "uk economy",
+    "output per worker",
+    "hours worked"
+  ],
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "title": "Open Government Licence v3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Office for National Statistics, Labour productivity (PRDY)",
+      "path": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/labourproductivity/datasets/labourproductivity"
+    },
+    {
+      "title": "Office for National Statistics, Labour productivity, UK: July to September 2026 (old measure)",
+      "path": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/labourproductivity/articles/ukproductivityintroduction/julytoseptember2026"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 320,
+    "gate": {
+      "minRows": 119,
+      "maxKeyLoss": 0,
+      "resources": {
+        "quarterly": {
+          "key": "quarter",
+          "dateField": "quarter_start"
+        },
+        "yearly": {
+          "minRows": 29,
+          "key": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/quarterly.csv",
+      "name": "quarterly",
+      "title": "Productivity by quarter",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "quarter",
+            "type": "string",
+            "description": "Quarter, such as 2026 Q3 (July to September).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "quarter_start",
+            "type": "date",
+            "description": "First day of the quarter.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "output_per_hour",
+            "type": "number",
+            "description": "Output for each hour worked, on the new measure. Index: 2024 = 100. ONS series LZVB.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "output_per_worker",
+            "type": "number",
+            "description": "Output for each worker, on the new measure. Index: 2024 = 100. ONS series A4YM.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "output_per_job",
+            "type": "number",
+            "description": "Output for each filled job, on the new measure. Index: 2024 = 100. A person with two jobs counts twice. ONS series LNNN.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hours_worked",
+            "type": "number",
+            "description": "All hours worked in the UK economy, on the new measure. Index: 2024 = 100. ONS series LZVA.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "output_per_hour_growth_percent",
+            "type": "number",
+            "description": "Change in output per hour from the same quarter a year earlier, in percent. ONS series LZVD."
+          },
+          {
+            "name": "output_per_hour_old_measure",
+            "type": "number",
+            "description": "Output for each hour worked on the old measure, taken directly from the Labour Force Survey. Index: 2024 = 100. The ONS published it for comparison in November 2026; it isn't updated here."
+          }
+        ],
+        "primaryKey": "quarter"
+      }
+    },
+    {
+      "path": "data/yearly.csv",
+      "name": "yearly",
+      "title": "Productivity by year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "output_per_hour",
+            "type": "number",
+            "description": "Output for each hour worked, on the new measure. Index: 2024 = 100. ONS series LZVB.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "output_per_worker",
+            "type": "number",
+            "description": "Output for each worker, on the new measure. Index: 2024 = 100. ONS series A4YM.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "output_per_job",
+            "type": "number",
+            "description": "Output for each filled job, on the new measure. Index: 2024 = 100. A person with two jobs counts twice. ONS series LNNN.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hours_worked",
+            "type": "number",
+            "description": "All hours worked in the UK economy, on the new measure. Index: 2024 = 100. ONS series LZVA.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "output_per_hour_growth_percent",
+            "type": "number",
+            "description": "Change in output per hour from the year before, in percent. ONS series LZVD."
+          },
+          {
+            "name": "output_per_hour_old_measure",
+            "type": "number",
+            "description": "Output for each hour worked on the old measure, taken directly from the Labour Force Survey. Index: 2024 = 100. The ONS published it for comparison in November 2026; it isn't updated here."
+          }
+        ],
+        "primaryKey": "year"
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "new-and-old-measure",
+      "title": "The UK makes 52% more an hour than in 1997, on a new measure. The old one said 36%",
+      "description": "Output for each hour worked, first quarter of 1997 = 100, up to July to September 2026. In November 2026 the Office for National Statistics changed how it counts hours worked. The two measures use the same figures for output. The spike in 2020 is the pandemic, when hours fell faster than output.",
+      "specType": "vega-lite",
+      "resources": [
+        "quarterly"
+      ],
+      "spec": {
+        "width": "container",
+        "height": 400,
+        "padding": {
+          "right": 130
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.quarter_start) ? datum.quarter_start : toDate(datum.quarter_start)",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum.output_per_hour)",
+            "as": "a"
+          },
+          {
+            "calculate": "toNumber(datum.output_per_hour_old_measure)",
+            "as": "b"
+          },
+          {
+            "filter": "datum.b > 0"
+          },
+          {
+            "window": [
+              {
+                "op": "first_value",
+                "field": "a",
+                "as": "a0"
+              },
+              {
+                "op": "first_value",
+                "field": "b",
+                "as": "b0"
+              }
+            ],
+            "sort": [
+              {
+                "field": "d",
+                "order": "ascending"
+              }
+            ],
+            "frame": [
+              null,
+              null
+            ]
+          },
+          {
+            "calculate": "100 * datum.a / datum.a0",
+            "as": "new"
+          },
+          {
+            "calculate": "100 * datum.b / datum.b0",
+            "as": "old"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "d",
+            "type": "temporal",
+            "title": null,
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "format": "%Y",
+              "grid": false,
+              "tickCount": 8
+            }
+          },
+          "y": {
+            "type": "quantitative",
+            "title": "Output per hour, start of 1997 = 100",
+            "scale": {
+              "domain": [
+                90,
+                160
+              ]
+            },
+            "axis": {
+              "tickCount": 7
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#8b93a1"
+            },
+            "encoding": {
+              "y": {
+                "field": "old",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "quarter",
+                  "title": "Quarter"
+                },
+                {
+                  "field": "old",
+                  "type": "quantitative",
+                  "title": "Output per hour, start of 1997 = 100",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.quarter === '2026 Q3'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#8b93a1"
+            },
+            "encoding": {
+              "y": {
+                "field": "old",
+                "type": "quantitative"
+              },
+              "text": {
+                "value": "Old measure +36%"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.6,
+              "color": "#c2410c"
+            },
+            "encoding": {
+              "y": {
+                "field": "new",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "quarter",
+                  "title": "Quarter"
+                },
+                {
+                  "field": "new",
+                  "type": "quantitative",
+                  "title": "Output per hour, start of 1997 = 100",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.quarter === '2026 Q3'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#c2410c"
+            },
+            "encoding": {
+              "y": {
+                "field": "new",
+                "type": "quantitative"
+              },
+              "text": {
+                "value": "New measure +52%"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "growth-since-2007",
+      "title": "UK workers would make about 25% more an hour if growth had kept its pace from before 2008",
+      "description": "Output for each hour worked, 2024 = 100, on the new measure. It grew by 2.2% a year from 1997 to 2007 and by about 1% a year from 2007 to 2025. The dashed line carries on at 2.2%. It shows the gap; it isn't a forecast.",
+      "specType": "vega-lite",
+      "resources": [
+        "yearly"
+      ],
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "padding": {
+          "right": 120
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr <= 2025"
+          },
+          {
+            "calculate": "toNumber(datum.output_per_hour)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.yr >= 2007 ? 86.2 * pow(86.2 / 69.4, (datum.yr - 2007) / 10) : null",
+            "as": "trend"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "scale": {
+              "domainMin": 1997,
+              "nice": false
+            },
+            "axis": {
+              "format": "d",
+              "grid": false,
+              "values": [
+                1997,
+                2002,
+                2007,
+                2012,
+                2017,
+                2022,
+                2025
+              ]
+            }
+          },
+          "y": {
+            "type": "quantitative",
+            "title": "Output per hour, 2024 = 100",
+            "scale": {
+              "domain": [
+                60,
+                130
+              ]
+            },
+            "axis": {
+              "tickCount": 7
+            }
+          }
+        },
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.trend)"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "strokeDash": [
+                6,
+                5
+              ],
+              "color": "#8b93a1"
+            },
+            "encoding": {
+              "y": {
+                "field": "trend",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.6,
+              "color": "#0f172a"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Output per hour, 2024 = 100"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2025"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "fontSize": 12.5,
+              "fontWeight": "bold",
+              "color": "#0f172a"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "value": "Actual"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2025"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "fontSize": 12.5,
+              "fontWeight": "bold",
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "y": {
+                "field": "trend",
+                "type": "quantitative"
+              },
+              "text": {
+                "value": "1997–2007 pace"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2020"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -10,
+              "fontSize": 12,
+              "color": "#374151"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "value": "Pandemic"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "prdy.csv": {
+    "url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/labourproductivity/datasets/labourproductivity/current/prdy.csv",
+    "retrieved": "2026-12-23",
+    "sha256": "a360ec261aec319b7ae537e24d39a3aeaa1be430e99628940c8661a466fafc8e"
+  },
+  "old-measure.csv": {
+    "url": "https://www.ons.gov.uk/generator?uri=/employmentandlabourmarket/peopleinwork/labourproductivity/articles/ukproductivityintroduction/julytoseptember2026/45c7004a&format=csv",
+    "retrieved": "2026-12-23",
+    "sha256": "30eb980a0065e8782bbd9103a3ad30166ab0327bd5fe0e721eb8a1056c3cf7ed"
+  }
+}
