@@ -1,6 +1,8 @@
 # Fact sheet (excluded from DataHub sync)
 
-Run `python3 scripts/facts.py` to print these again. Retrieved 23 December 2026. From the ONS article of 17 November 2026, not from the data: second in the G7 since 1997, hours per job 12.1% below the 1997 average, plans for March 2027, "official statistics in development".
+Run `python3 scripts/facts.py` to print these again. Retrieved 23 December 2026. From the ONS article of 17 November 2026, not from the data: second in the G7 since 1997, hours per job 12.1% below the 1997 average, plans for March 2027, "official statistics in development". Hours worked a week in July to September 2026: 992 million on the new measure, 1,102 million on the old (ONS figure 3).
+
+When refreshing: chart 1's old line stops at 2026 Q3, and chart 2's trend uses fixed 1997 and 2007 values, so change both views if the ONS revises them.
 
 ```
 119 quarters to 2026 Q3 | 29 years to 2025
@@ -12,4 +14,8 @@ quarterly 2019-2021 {'2019 Q1': '95.8', '2019 Q2': '96.0', '2019 Q3': '96.5', '2
 highest quarters [(109.1, '2020 Q3'), (104.9, '2026 Q3'), (104.1, '2020 Q4'), (103.6, '2026 Q2')]
 per worker and per job, latest against 2019 {'output_per_worker': 5.7, 'output_per_job': 4.6, 'hours_worked': -0.9} | per worker 2020 90.0 2019 98.1
 largest gap between the article's new measure and the PRDY series 0.10000000000000853
+old measure: growth by year 2020-2025 {'2020': 1.4, '2021': 1.4, '2022': 0.7, '2023': -0.1, '2024': -0.8, '2025': -0.1} | 2026 Q3 on a year earlier 0.7
+gap in 2025 if the pace of 1997-2007 had carried on 24.6 %
+gap in 2025 if the pace of 1997-2008 had carried on 18.6 %
+gap in 2025 if the pace of 2000-2007 had carried on 16.2 %
 ```

@@ -22,3 +22,6 @@ print("highest quarters", sorted(((float(r[new]), k) for k, r in Q.items()), rev
 print("per worker and per job, latest against 2019", {c: round(v(Q, last, c) / v(Y, "2019", c) * 100 - 100, 1) for c in ("output_per_worker", "output_per_job", "hours_worked")}, "| per worker 2020", Y["2020"]["output_per_worker"], "2019", Y["2019"]["output_per_worker"])
 A = {f"{r[0][3:]} {r[0][:2]}": float(r[2]) for r in csv.reader(open(ROOT / "archive" / "old-measure.csv", encoding="utf-8-sig")) if r[0][:1] == "Q" and r[0][1:2].isdigit()}
 print("largest gap between the article's new measure and the PRDY series", max(abs(A[k] - v(Q, k)) for k in A if k in Q))
+print("old measure: growth by year 2020-2025", {y: round(v(Y, y, old) / v(Y, str(int(y) - 1), old) * 100 - 100, 1) for y in map(str, range(2020, 2026))}, "| 2026 Q3 on a year earlier", round(v(Q, "2026 Q3", old) / v(Q, "2025 Q3", old) * 100 - 100, 1))
+for a, b in (("1997", "2007"), ("1997", "2008"), ("2000", "2007")):
+    print(f"gap in 2025 if the pace of {a}-{b} had carried on", round((v(Y, b) * (v(Y, b) / v(Y, a)) ** ((2025 - int(b)) / (int(b) - int(a)))) / v(Y, "2025") * 100 - 100, 1), "%")

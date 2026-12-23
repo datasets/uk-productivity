@@ -1,7 +1,7 @@
 {
   "name": "uk-productivity",
   "title": "UK Labour Productivity",
-  "description": "How much the UK economy makes for each hour worked, by quarter since 1997, on the new measure the Office for National Statistics brought in in November 2026. It is up 52% since 1997. The old measure, also here, said 36%.",
+  "description": "How much the UK economy makes for each hour worked, by quarter since 1997, on the new measure the Office for National Statistics brought in in November 2026. It is up 52% since the start of 1997. The old measure, also here, said 36%.",
   "keywords": [
     "uk productivity",
     "output per hour",
@@ -189,8 +189,8 @@
   "views": [
     {
       "name": "new-and-old-measure",
-      "title": "The UK makes 52% more an hour than in 1997, on a new measure. The old one said 36%",
-      "description": "Output for each hour worked, first quarter of 1997 = 100, up to July to September 2026. In November 2026 the Office for National Statistics changed how it counts hours worked. The two measures use the same figures for output. The spike in 2020 is the pandemic, when hours fell faster than output.",
+      "title": "The UK makes 52% more an hour than at the start of 1997, on a new measure. The old one said 36%",
+      "description": "Output for each hour worked, first quarter of 1997 = 100, up to July to September 2026. In November 2026 the Office for National Statistics changed how it counts hours worked. Both use the same figures for output. The spike in 2020 is the pandemic, when hours fell faster than output.",
       "specType": "vega-lite",
       "resources": [
         "quarterly"
@@ -383,7 +383,7 @@
     {
       "name": "growth-since-2007",
       "title": "UK workers would make about 25% more an hour if growth had kept its pace from before 2008",
-      "description": "Output for each hour worked, 2024 = 100, on the new measure. It grew by 2.2% a year from 1997 to 2007 and by about 1% a year from 2007 to 2025. The dashed line carries on at 2.2%. It shows the gap; it isn't a forecast.",
+      "description": "Output for each hour worked, 2024 = 100, on the new measure. It grew by 2.2% a year from 1997 to 2007 and by about 1% a year from 2007 to 2025. The dashed line carries on at 2.2%. It shows the gap; it isn't a forecast. Other starting years give a smaller gap.",
       "specType": "vega-lite",
       "resources": [
         "yearly"
